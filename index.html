@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - RNF</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- โหลด Google Identity Services SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <!-- โหลด reCAPTCHA SDK -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <!-- โหลด Facebook SDK -->
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/th_TH/sdk.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #fdf5f5;
+            background-image: radial-gradient(#f0b0b0 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+        }
+
+        .navbar {
+            height: 60px;
+            background: linear-gradient(180deg, #600000 0%, #a80000 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 🟢 เพิ่ม Style ปรับขนาดรูปโลโก้ให้พอดีกับ Navbar */
+        .logo img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .btn-top-register {
+            background-color: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-size: 1.8rem;
+            color: #2b2b2b;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            color: #333333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 14px;
+            color: #333333;
+            font-size: 0.95rem;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid #dcdcdc;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .btn-signin {
+            width: 100%;
+            background-color: #e3343a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .divider {
+            margin: 25px 0;
+            position: relative;
+            text-align: center;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #e5e5e5;
+            z-index: 1;
+        }
+
+        .divider span {
+            position: relative;
+            z-index: 2;
+            background-color: #ffffff;
+            padding: 0 12px;
+            font-size: 0.8rem;
+            color: #888888;
+        }
+
+        .social-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid #ececec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            cursor: pointer;
+            background-color: #fff;
+        }
+
+        .social-btn.google { color: #ea4335; }
+        .social-btn.facebook { color: #1877f2; }
+
+        .signup-text {
+            font-size: 0.85rem;
+            color: #555555;
+        }
+
+        .signup-text a {
+            color: #3b30bd;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer {
+            height: 55px;
+            background: linear-gradient(180deg, #a80000 0%, #600000 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <!-- 🟢 ใส่แท็ก <img> รูปโลโก้ตรงนี้ -->
+        <div class="logo">
+            <img src="images/LOGO-removebg-preview.png" alt="Logo">
+        </div>
+        <h1 class="nav-title">เข้าสู่ระบบ</h1>
+        <button class="btn-top-register" onclick="window.location.href='register.html'">สมัครสมาชิก</button>
+
+        <style>
+        /* โค้ดอื่นๆ เดิมของคุณ */
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* 🟢 วางโค้ดนี้ลงไปตรงนี้ได้เลย 🟢 */
+        .logo img {
+            height: 50px; /* ปรับความสูงตามต้องการ */
+            width: auto;  /* ให้ความกว้างปรับตามสัดส่วนอัตโนมัติ */
+            display: block;
+        }
+
+        .nav-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+    
+    </header>
+
+    <main class="main-container">
+        <div class="login-card">
+            <h2>Login</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-box">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <!-- กล่อง reCAPTCHA -->
+                <div class="g-recaptcha" data-sitekey="6LdcBpYtAAAAAPRtA-G4oCEwq0yDRfeY-yN4Gvn-" style="margin-bottom: 15px; display: flex; justify-content: center;"></div>
+
+                <button type="submit" class="btn-signin">Sign In</button>
+            </form>
+
+            <div class="divider"><span>or continue with</span></div>
+
+            <div class="social-group">
+                <button type="button" class="social-btn google" id="btnGoogle">
+                    <i class="fa-brands fa-google"></i>
+                </button>
+                <button type="button" class="social-btn facebook" id="btnFacebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </button>
+            </div>
+
+            <p class="signup-text">
+                Not registered yet? <a href="register.html">Sign Up &gt;</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">©2026</footer>
+
+    <script>
+        // 0. ตั้งค่าเริ่มต้น Facebook SDK
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId      : '917611118179350', // App ID จาก Meta Developers
+                cookie     : true,
+                xfbml      : true,
+                version    : 'v19.0'
+            });
+        };
+
+        // ฟังก์ชันช่วยเช็กว่าผ่าน reCAPTCHA แล้วหรือยัง
+        function checkCaptcha() {
+            const response = grecaptcha.getResponse();
+            if (response.length === 0) {
+                alert('กรุณายืนยันตัวตนว่าคุณไม่ใช่โปรแกรมอัตโนมัติ (reCAPTCHA)');
+                return false;
+            }
+            return true;
+        }
+
+        let tokenClient;
+        window.onload = function () {
+            tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: '882470860596-b2g4vb1460octhc58ujgr8n5anm0b8cs.apps.googleusercontent.com',
+                scope: 'https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email',
+                callback: (response) => {
+                    if (response.access_token) {
+                        fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                            headers: { Authorization: `Bearer ${response.access_token}` }
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            localStorage.setItem('username', data.name);
+                            window.location.href = 'Home.html';
+                        })
+                        .catch(err => alert('เกิดข้อผิดพลาดในการดึงข้อมูลโปรไฟล์'));
+                    }
+                },
+            });
+        };
+
+        // 1. ปุ่ม Google Login (เช็ก CAPTCHA ก่อน)
+        document.getElementById('btnGoogle').addEventListener('click', () => {
+            if (!checkCaptcha()) return;
+
+            if (tokenClient) {
+                tokenClient.requestAccessToken();
+            } else {
+                alert('ระบบ Google Login ยังไม่พร้อมใช้งาน กรุณาลองใหม่อีกครั้ง');
+            }
+        });
+
+        // 2. ล็อกอินด้วยฟอร์มปกติ (เช็ก CAPTCHA ก่อน)
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!checkCaptcha()) return;
+
+            const email = document.getElementById('email').value;
+            const username = email.split('@')[0];
+            localStorage.setItem('username', username);
+            window.location.href = 'Home.html';
+        });
+
+        // 3. ปุ่ม Facebook Login (เช็ก CAPTCHA ก่อน)
+        document.getElementById('btnFacebook').addEventListener('click', () => {
+            if (!checkCaptcha()) return;
+
+            FB.login(function(response) {
+                if (response.authResponse) {
+                    FB.api('/me', { fields: 'name, email' }, function(userInfo) {
+                        localStorage.setItem('username', userInfo.name || 'Facebook User');
+                        window.location.href = 'Home.html';
+                    });
+                } else {
+                    alert('การเข้าสู่ระบบด้วย Facebook ถูกยกเลิก');
+                }
+            }, { scope: 'public_profile,email' });
+        });
+    </script>
+</body>
+</html>

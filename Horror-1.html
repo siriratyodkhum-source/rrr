@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สยองขวัญ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar Header */
+        header {
+            background: linear-gradient(90deg, #8b0000 0%, #cc0000 50%, #8b0000 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            background-color: #a00000;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Container & Grid */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        /* Card Style */
+        .card {
+            background-color: #ffffff;
+            color: #333;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .game-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            min-height: 34px;
+        }
+
+        .game-price {
+            font-size: 14px;
+            font-weight: bold;
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        /* ปุ่มยาวและอยู่ตรงกลาง */
+        .buy-btn {
+            width: 100%;
+            background-color: #6f42c1;
+            color: white;
+            border: none;
+            padding: 8px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .buy-btn:hover {
+            background-color: #59359a;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #8b0000 0%, #cc0000 50%, #8b0000 100%);
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .game-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">👹</div>
+        <div class="nav-title">สยองขวัญ</div>
+        <button class="login-btn">เข้าสู่ระบบ</button>
+    </header>
+
+    <div class="container">
+        <div class="game-grid">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="สยองขวัญ/1f465484e5e930c5a7b55ee28effb150f900c86a8f1eb50d.png" alt="Resident Evil 4" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Resident Evil 4 Chainsaw Demo</div>
+                    <div class="game-price">299.90฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="สยองขวัญ/250px-Resident_Evil_Requiem_Cover_Art.png" alt="Tormented Souls II" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Tormented Souls II</div>
+                    <div class="game-price">458.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="สยองขวัญ/250px-Silent_Hill_f_cover_art.png" alt="The Casting of Frank Stone" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">The Casting of Frank Stone</div>
+                    <div class="game-price">325.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="สยองขวัญ/250px-Still_Wakes_the_Deep_cover_art.png" alt="Still Wakes the Deep" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Still Wakes the Deep</div>
+                    <div class="game-price">125.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <img src="สยองขวัญ/795685.1.png" alt="Still Wakes the Deep" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Still Wakes the Deep</div>
+                    <div class="game-price">99.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- สามารถเพิ่มการ์ดอื่นๆ ตามโครงสร้างด้านบนได้เลย -->
+
+        </div>
+    </div>
+
+     <div class="container">
+        <div class="game-grid">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="สยองขวัญ/7c58a486f64a457c6228e046e4ad79b05f5144443b7fe120.png" alt="Resident Evil 4" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Resident Evil 4 Chainsaw Demo</div>
+                    <div class="game-price">299.90฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="สยองขวัญ/896671.1.png" alt="Tormented Souls II" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Tormented Souls II</div>
+                    <div class="game-price">458.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="สยองขวัญ/9cfbfd34ddd44be38a086e66.png" alt="The Casting of Frank Stone" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">The Casting of Frank Stone</div>
+                    <div class="game-price">325.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="สยองขวัญ/apps.26722.14100718395607935.4bbc5ddc-3736-4a1c-bf9c-aacab5689185.png" alt="Resident Evil Requiem" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">TResident Evil Requiem</div>
+                    <div class="game-price">125.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <img src="สยองขวัญ/apps.63641.13796281294643595.8cd9a050-82b5-481b-8560-c08de71b8ec7.png" alt="Still Wakes the Deep" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Still Wakes the Deep</div>
+                    <div class="game-price">99.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- สามารถเพิ่มการ์ดอื่นๆ ตามโครงสร้างด้านบนได้เลย -->
+
+        </div>
+    </div>
+
+     <div class="container">
+        <div class="game-grid">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Resident Evil 4" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Resident Evil 4 Chainsaw Demo</div>
+                    <div class="game-price">299.90฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Tormented Souls II" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Tormented Souls II</div>
+                    <div class="game-price">458.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="The Casting of Frank Stone" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">The Casting of Frank Stone</div>
+                    <div class="game-price">325.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Resident Evil Requiem" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">TResident Evil Requiem</div>
+                    <div class="game-price">125.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Still Wakes the Deep" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Still Wakes the Deep</div>
+                    <div class="game-price">99.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- สามารถเพิ่มการ์ดอื่นๆ ตามโครงสร้างด้านบนได้เลย -->
+
+        </div>
+    </div>
+
+     <div class="container">
+        <div class="game-grid">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Resident Evil 4" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Resident Evil 4 Chainsaw Demo</div>
+                    <div class="game-price">299.90฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Tormented Souls II" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Tormented Souls II</div>
+                    <div class="game-price">458.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="The Casting of Frank Stone" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">The Casting of Frank Stone</div>
+                    <div class="game-price">325.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Resident Evil Requiem" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">TResident Evil Requiem</div>
+                    <div class="game-price">125.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <img src="https://via.placeholder.com/200x250" alt="Still Wakes the Deep" class="card-img">
+                <div class="card-body">
+                    <div class="game-title">Still Wakes the Deep</div>
+                    <div class="game-price">99.50฿</div>
+                    <button class="buy-btn">ซื้อ</button>
+                </div>
+            </div>
+
+            <!-- สามารถเพิ่มการ์ดอื่นๆ ตามโครงสร้างด้านบนได้เลย -->
+
+        </div>
+    </div>
+
+    <footer>
+        &copy;2026 By ANF
+    </footer>
+
+</body>
+</html>

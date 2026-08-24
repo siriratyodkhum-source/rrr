@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านค้า - RNF</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fdf5f5;
+            background-image: radial-gradient(#f0b0b0 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            height: 55px;
+            background: linear-gradient(180deg, #600000 0%, #a80000 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #ff3333;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .nav-title {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-top-login {
+            background-color: #ffffff;
+            border: none;
+            color: #000000;
+            padding: 4px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .btn-top-login:hover {
+            opacity: 0.9;
+        }
+
+        /* Banner Slider Container */
+        .banner-slider {
+            position: relative;
+            width: 100%;
+            max-width: 950px;
+            height: 380px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Slide Controls (Arrows) */
+        .prev-btn, .next-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            padding: 12px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
+
+        .prev-btn:hover, .next-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Dots Indicator */
+        .dots-container {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 25px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: #ffffff;
+        }
+
+        /* Category Bar */
+        .category-bar {
+            background-color: #ba0000;
+            padding: 8px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .cat-btn {
+            background-color: #e3343a;
+            color: white;
+            border: none;
+            padding: 6px 28px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .cat-btn:hover {
+            background-color: #c82329;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            flex: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        /* Game Grid (5 Columns) */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .game-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .game-title {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #2c2c2c;
+            margin-bottom: 5px;
+            line-height: 1.2;
+            height: 32px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-price {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .btn-buy {
+            background-color: #6f42c1;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: fit-content;
+            transition: background 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: #5a32a3;
+        }
+
+        /* Footer */
+        .footer {
+            height: 50px;
+            background: linear-gradient(180deg, #a80000 0%, #600000 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .game-grid { grid-template-columns: repeat(3, 1fr); }
+            .banner-slider { height: 260px; margin: 15px; }
+        }
+        @media (max-width: 600px) {
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+            .category-bar { flex-wrap: wrap; }
+            .banner-slider { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <span class="logo-text">RNF</span>
+            <span class="nav-title">ร้านค้า</span>
+        </div>
+
+        <!-- วางตรงนี้ (ครอบ id="userArea") -->
+        <div id="userArea">
+            <button class="btn-top-login" onclick="window.location.href='index.html'">เข้าสู่ระบบ</button>
+        </div>
+    </header>
+
+    <!-- Banner Slider (5 รูป + ออโต้สไลด์) -->
+    <div class="banner-slider">
+        <div class="slider-wrapper" id="sliderWrapper">
+            <div class="slide"><img src="images/action.jpg" alt="Banner 1"></div>
+            <div class="slide"><img src="images/city.jpg" alt="Banner 2"></div>
+            <div class="slide"><img src="images/survival.jpg" alt="Banner 3"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1200" alt="Banner 4"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200" alt="Banner 5"></div>
+        </div>
+
+        <button class="prev-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="next-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+
+        <div class="dots-container">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+            <div class="dot" onclick="goToSlide(4)"></div>
+        </div>
+    </div>
+
+
+    <nav class="category-bar">
+        <button class="cat-btn">สยองขวัญ</button>
+        <button class="cat-btn">เอาชีวิตรอด</button>
+        <button class="cat-btn">รถแข่ง</button>
+        <button class="cat-btn">วางแผน</button>
+        <button class="cat-btn">แอคชั่น</button>
+    </nav>
+
+   
+    <main class="main-content">
+
+
+        <h2 class="section-title">เกมแนะนำ</h2>
+        <div class="game-grid">
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400" alt="Cities: Skylines II" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Cities: Skylines II</div>
+                    <div class="game-price">299.90฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400" alt="Shift At Midnight" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Shift At Midnight</div>
+                    <div class="game-price">458.50฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400" alt="Marvel's Spider-Man" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Marvel's Spider-Man</div>
+                    <div class="game-price">325.50฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400" alt="The Crew Motorfest" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">The Crew Motorfest</div>
+                    <div class="game-price">125.50฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400" alt="Rust" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Rust</div>
+                    <div class="game-price">99.50฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: เกมขายดี -->
+        <h2 class="section-title">เกมขายดี</h2>
+        <div class="game-grid">
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400" alt="Palworld" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Palworld</div>
+                    <div class="game-price">590฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400" alt="Grand Theft Auto V" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Grand Theft Auto V Legacy</div>
+                    <div class="game-price">995฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=400" alt="The Isle" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">The Isle</div>
+                    <div class="game-price">400฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400" alt="Starsand Island" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Starsand Island</div>
+                    <div class="game-price">575.20฿</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+            <div class="game-card">
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400" alt="Ragnarok" class="game-img">
+                <div class="game-info">
+                    <div class="game-title">Ragnarok: The New World</div>
+                    <div class="game-price">ฟรี</div>
+                    <button class="btn-buy">ซื้อ</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        ©2026 By ANF
+    </footer>
+
+    <!-- Script ควบคุม Slider -->
+    <script>
+    // 1. ตั้งค่า Google
+    const GOOGLE_CLIENT_ID = "582816208072-i4sublhh5cf5p5lprfc446turqog48tp.apps.googleusercontent.com";
+    let googleTokenClient;
+
+    // 2. ตั้งค่า Facebook (ใส่ App ID ของคุณ)
+    const FACEBOOK_APP_ID = "YOUR_FACEBOOK_APP_ID"; 
+
+    window.onload = function () {
+        googleTokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: GOOGLE_CLIENT_ID,
+            scope: 'https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email',
+            callback: (response) => {
+                if (response.access_token) {
+                    fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: `Bearer ${response.access_token}` }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        
+                        localStorage.setItem('username', data.name);
+                        window.location.href = 'Home.html';
+                    });
+                }
+            },
+        });
+
+        // โหลด Facebook Login
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId: FACEBOOK_APP_ID,
+                cookie: true,
+                xfbml: true,
+                version: 'v18.0'
+            });
+        };
+    };
+
+    function loginWithGoogle() {
+        googleTokenClient.requestAccessToken();
+    }
+
+    function loginWithFacebook() {
+        FB.login(function(response) {
+            if (response.authResponse) {
+                FB.api('/me', {fields: 'name'}, function(userData) {
+                    
+                    localStorage.setItem('username', userData.name);
+                    window.location.href = 'Home.html';
+                });
+            }
+        }, {scope: 'public_profile'});
+    }
+</script>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('username');
+            const userArea = document.getElementById('userArea');
+
+            if (savedUser && userArea) {
+                userArea.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;">
+                        <span><i class="fa-solid fa-user"></i> ${savedUser}</span>
+                        <button onclick="logout()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">ออกจากระบบ</button>
+                    </div>
+                `;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('username');
+            window.location.reload();
+        }
+    </script>
+
+</body>
+</html>
